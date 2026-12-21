@@ -36,6 +36,7 @@ a {
 
 .site-header {
   height: 58px;
+  flex-shrink: 0;
   background: linear-gradient(90deg, #030914 0%, #020812 55%, #020710 100%);
   color: #fff;
   display: flex;
