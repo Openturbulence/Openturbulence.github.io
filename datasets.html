@@ -104,12 +104,12 @@
             <label class="filter-option">
               <input type="checkbox" name="flow" value="compressible" />
               <span>Compressible Flow</span>
-              <em>4</em>
+              <em>3</em>
             </label>
             <label class="filter-option">
               <input type="checkbox" name="flow" value="incompressible" />
               <span>Incompressible Flow</span>
-              <em>2</em>
+              <em>1</em>
             </label>
           </div>
 
@@ -121,18 +121,20 @@
             <label class="filter-option">
               <input type="checkbox" name="geometry" value="channel" />
               <span>Channel</span>
-              <em>2</em>
+              <em>1</em>
             </label>
             <label class="filter-option">
               <input type="checkbox" name="geometry" value="pipe" />
               <span>Pipe</span>
               <em>2</em>
             </label>
+            <!-- Temporarily hidden with the Curved Channel card.
             <label class="filter-option">
               <input type="checkbox" name="geometry" value="curved" />
               <span>Curved Channel</span>
               <em>1</em>
             </label>
+            -->
             <label class="filter-option">
               <input type="checkbox" name="geometry" value="couette" />
               <span>Plane Couette</span>
@@ -148,7 +150,7 @@
             <label class="filter-option">
               <input type="checkbox" name="solver" value="hyves" />
               <span>HYVES</span>
-              <em>2</em>
+              <em>1</em>
             </label>
             <label class="filter-option">
               <input type="checkbox" name="solver" value="streams" />
@@ -158,7 +160,7 @@
             <label class="filter-option">
               <input type="checkbox" name="solver" value="inhouse" />
               <span>In-house Code</span>
-              <em>3</em>
+              <em>2</em>
             </label>
           </div>
 
@@ -172,7 +174,7 @@
           <div class="dataset-toolbar">
             <div>
               <h2>Dataset Library</h2>
-              <p><span id="dataset-count">6</span> datasets found</p>
+              <p><span id="dataset-count">4</span> datasets found</p>
             </div>
             <label class="sort-control">
               <span>Sort by:</span>
@@ -239,6 +241,7 @@
               </div>
             </article>
 
+            <!-- Temporarily hidden with the Curved Channel filter.
             <article class="dataset-card" data-flow="compressible" data-geometry="curved" data-solver="hyves" data-name="Curved Channel">
               <img src="assets/datasets_curved_channel.png" alt="Compressible curved channel flow visualization" />
               <div class="dataset-card-body">
@@ -255,7 +258,9 @@
                 </a>
               </div>
             </article>
+            -->
 
+            <!-- Open channel Flow is temporarily hidden.
             <article class="dataset-card" data-flow="incompressible" data-geometry="channel" data-solver="inhouse" data-name="Channel Flow">
               <img src="assets/dataset-channel-incompressible.png" alt="Incompressible channel flow visualization" />
               <div class="dataset-card-body">
@@ -272,6 +277,7 @@
                 </a>
               </div>
             </article>
+            -->
 
             <article class="dataset-card" data-flow="incompressible" data-geometry="pipe" data-solver="streams" data-name="Pipe Flow">
               <img src="assets/RE5K_Incom_pipe_2D.png" alt="Incompressible pipe flow visualization" />
