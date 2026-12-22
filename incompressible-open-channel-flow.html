@@ -27,15 +27,12 @@
     .setup-table .data-available > * { background: #eaf4ff; }
     .setup-table .data-available th {
       border-left: 4px solid #3b82f6;
+      font-weight: 700;
       color: #2563eb;
     }
     .setup-table .data-available:hover > * { background: #dbeafe; }
-    .case-symbol {
-      display: inline-block;
-      width: 34px;
-      vertical-align: middle;
-      border-top: 3px solid;
-    }
+    .incompressible-detail .table-wrap { border-bottom-color: #dbeafe; }
+    .incompressible-detail .data-availability-note { font-weight: 800; }
     .kaggle-toggle { text-align: left; }
     .kaggle-toggle strong { flex: 1; }
     @media (max-width: 720px) {
@@ -119,41 +116,36 @@
                     <th scope="col">Δy<sup>+</sup><sub>w</sub></th>
                     <th scope="col">Δy<sup>+</sup><sub>max</sub></th>
                     <th scope="col">Δz<sup>+</sup></th>
-                    <th scope="col">Tu<sub>τ</sub>/h</th>
-                    <th scope="col">Symbol</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr class="data-available">
                     <th scope="row">OCF180</th><td>182</td><td>2857</td><td>512 × 192 × 512</td>
-                    <td>9.0</td><td>0.03</td><td>1.4</td><td>4.5</td><td>47</td>
-                    <td><span class="case-symbol" style="color: #ff0080" role="img" aria-label="Magenta line"></span></td>
+                    <td>9.0</td><td>0.03</td><td>1.4</td><td>4.5</td>
                   </tr>
-                  <tr>
+                  <tr class="data-available">
                     <th scope="row">OCF550</th><td>547</td><td>10000</td><td>1536 × 384 × 1536</td>
-                    <td>9.0</td><td>0.05</td><td>2.0</td><td>4.5</td><td>10.4</td>
-                    <td><span class="case-symbol" style="color: blue" role="img" aria-label="Blue line"></span></td>
+                    <td>9.0</td><td>0.05</td><td>2.0</td><td>4.5</td>
                   </tr>
-                  <tr>
+                  <tr class="data-available">
                     <th scope="row">OCF1000</th><td>1004</td><td>20000</td><td>2304 × 512 × 2304</td>
-                    <td>10.9</td><td>0.06</td><td>2.8</td><td>5.5</td><td>12.6</td>
-                    <td><span class="case-symbol" style="color: red" role="img" aria-label="Red line"></span></td>
+                    <td>10.9</td><td>0.06</td><td>2.8</td><td>5.5</td>
                   </tr>
                   <tr>
                     <th scope="row">OCF2000</th><td>2006</td><td>43478</td><td>4096 × 768 × 4096</td>
-                    <td>12.3</td><td>0.09</td><td>3.8</td><td>6.2</td><td>10.1</td>
-                    <td><span class="case-symbol" style="color: black" role="img" aria-label="Black line"></span></td>
+                    <td>12.3</td><td>0.09</td><td>3.8</td><td>6.2</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p class="data-availability-note" id="field-access">Instantaneous fields for the highlighted case (OCF180) are available on Kaggle.</p>
+            <p class="data-availability-note" id="field-access">
+              Highlighted cases provide public access to instantaneous-field datasets through Kaggle.
+              Instantaneous-field datasets for the remaining cases are available from the authors upon reasonable request.
+            </p>
             <p class="table-footnote" id="setup-notes">
               Re<sub>τ</sub> and Re<sub>b</sub> are the friction and bulk Reynolds numbers.
               N<sub>x</sub> × N<sub>y</sub> × N<sub>z</sub> gives the grid size in the streamwise, wall-normal and spanwise directions.
               Grid spacings are in wall units. Δy<sup>+</sup><sub>w</sub> and Δy<sup>+</sup><sub>max</sub> denote the near-wall and maximum wall-normal spacings.
-              Tu<sub>τ</sub>/h is the simulation time excluding transition, scaled by the friction velocity u<sub>τ</sub> and channel height h.
-              Line colors follow Table 1 of Yao et al. (2022).
             </p>
           </article>
         </div>
