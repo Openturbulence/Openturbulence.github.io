@@ -11,26 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <style>
-    /* Detail of panel (b) in Yao, Chen & Hussain (2022), figure 12. */
     .ocf-preview {
-      position: relative;
       display: block;
-      aspect-ratio: 1;
-      overflow: hidden;
-      border: 1px solid #101928;
-      border-radius: 4px;
-    }
-    .ocf-preview img {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 500%;
-      height: auto;
-      transform: translate(-72.5%, -24.5%);
-      border: 0;
-    }
-    @media (max-width: 560px) {
-      .ocf-preview { height: 190px; width: 100%; }
+      min-width: 0;
     }
 
     /* Page-specific thumbnail tuning: make the compressible pipe-flow preview appear larger without changing other dataset cards. */
@@ -288,8 +271,8 @@
             -->
 
             <article class="dataset-card" data-flow="incompressible" data-geometry="channel" data-solver="lee-moser" data-name="Open Channel Flow">
-              <a class="ocf-preview" href="incompressible-open-channel-flow.html#flow-field" aria-label="View the full OCF2000 figure by Yao, Chen and Hussain (2022), CC BY 4.0">
-                <img src="assets/ocf2000-velocity.png" alt="Detail of streamwise velocity fluctuations in open channel flow" loading="lazy" />
+              <a class="ocf-preview" href="incompressible-open-channel-flow.html#flow-field" aria-label="View the OCF2000 instantaneous flow field">
+                <img src="assets/datasets_OCF_jfm.png" width="768" height="768" alt="Red and blue streaks of streamwise velocity fluctuations at y⁺ = 15 in open channel flow" loading="lazy" />
               </a>
               <div class="dataset-card-body">
                 <span class="flow-pill incompressible">Incompressible</span>

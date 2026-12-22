@@ -11,12 +11,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=ocf1" />
   <style>
+    /* Match the plane channel frame, trimming only the extra white side margins. */
     .flow-visual-card img {
+      aspect-ratio: 1.98;
       height: auto;
-      padding: 10px;
+      max-height: none;
+      object-fit: cover;
+      object-position: 44% center;
       background: #fff;
     }
-    .flow-visual-card figcaption a { color: var(--blue); }
     .setup-table th, .setup-table td { padding: 9px 5px; }
     .setup-table th:first-child { position: sticky; left: 0; }
     .setup-table th[scope="row"] {
@@ -88,16 +91,10 @@
           <article class="detail-card flow-visual-card" id="flow-field">
             <h2>Instantaneous Flow Field <span>(OCF2000, Re<sub>τ</sub>&nbsp;=&nbsp;2006)</span></h2>
             <figure>
-              <a href="assets/ocf2000-velocity.png" target="_blank" rel="noreferrer" aria-label="Open the full-resolution OCF2000 figure in a new tab">
-                <img src="assets/ocf2000-velocity.png" width="1575" height="927" alt="Red and blue contours of streamwise velocity fluctuations in four horizontal planes from the near-wall region to the free surface." />
+              <a href="assets/OCF2000_velocity_3D.png" target="_blank" rel="noreferrer" aria-label="Open the full-resolution OCF2000 flow field in a new tab">
+                <img src="assets/OCF2000_velocity_3D.png" width="2200" height="898" alt="Near-wall velocity streaks and two perpendicular vertical sections of the OCF2000 flow field" />
               </a>
-              <figcaption>
-                Instantaneous streamwise velocity fluctuations (u′/u<sub>τ</sub>) in x–z planes at (a) y<sup>+</sup> = 15,
-                (b) y<sup>+</sup> = 384, (c) y/h = 0.5 and (d) y/h = 1.
-                <a href="https://doi.org/10.1017/jfm.2022.942" target="_blank" rel="noreferrer">Yao, Chen &amp; Hussain (2022), Fig. 12</a>
-                (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>).
-                The library thumbnail shows a detail of panel (b).
-              </figcaption>
+              <figcaption>Instantaneous streamwise velocity on the x = 0, z = 0 and y<sup>+</sup> = 15 planes. Flow is from left to right.</figcaption>
             </figure>
           </article>
 
