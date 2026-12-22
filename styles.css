@@ -2024,6 +2024,52 @@ a {
   font-weight: 800;
 }
 
+/* Keep availability notes visible while wide grids scroll independently. */
+.incompressible-detail .detail-primary,
+.incompressible-detail .detail-sidebar,
+.incompressible-detail .detail-card {
+  min-width: 0;
+}
+
+@media (min-width: 1121px) {
+  .incompressible-detail {
+    grid-template-columns: minmax(0, 1fr) min(34%, 424px);
+    gap: 14px;
+  }
+}
+
+.incompressible-detail .setup-table {
+  min-width: 0;
+}
+
+.incompressible-detail .table-wrap {
+  border-radius: 7px 7px 0 0;
+}
+
+.incompressible-detail .data-availability-note {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #dfe7f0;
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+  background: #f8fbff;
+  text-align: center;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.6;
+}
+
+.incompressible-detail .data-availability-note::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #3b82f6;
+}
+
 .table-footnote {
   margin: 12px 0 0;
   color: #64748b;

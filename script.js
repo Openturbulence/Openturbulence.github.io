@@ -261,22 +261,12 @@ updateApplyButtonState();
 
   if (!kaggleButton || !kaggleList) return;
 
+  kaggleList.inert = true;
   kaggleButton.addEventListener("click", function () {
-
     const isOpen = kaggleList.classList.toggle("active");
-    
-    button.classList.toggle(
-      "active",
-      open
-    );
-
-    // kaggleButton.classList.toggle("active", isOpen);
-
-    kaggleButton.setAttribute(
-      "aria-expanded",
-      isOpen ? "true" : "false"
-    );
-
+    kaggleButton.classList.toggle("active", isOpen);
+    kaggleButton.setAttribute("aria-expanded", String(isOpen));
+    kaggleList.inert = !isOpen;
   });
 
 })();

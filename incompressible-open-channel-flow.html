@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Detailed dataset page for incompressible turbulent open channel flow in the Open Turbulence Database." />
+  <title>Incompressible Open Channel Flow | Open Turbulence Database</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=ocf1" />
+  <style>
+    .flow-visual-card img {
+      height: auto;
+      padding: 10px;
+      background: #fff;
+    }
+    .flow-visual-card figcaption a { color: var(--blue); }
+    .setup-table th, .setup-table td { padding: 9px 5px; }
+    .setup-table th:first-child { position: sticky; left: 0; }
+    .setup-table th[scope="row"] {
+      background: #fff;
+      color: #334155;
+    }
+    .setup-table tbody tr:last-child th { border-bottom: 0; }
+    .setup-table .data-available > * { background: #eaf4ff; }
+    .setup-table .data-available th {
+      border-left: 4px solid #3b82f6;
+      color: #2563eb;
+    }
+    .setup-table .data-available:hover > * { background: #dbeafe; }
+    .case-symbol {
+      display: inline-block;
+      width: 34px;
+      vertical-align: middle;
+      border-top: 3px solid;
+    }
+    .kaggle-toggle { text-align: left; }
+    .kaggle-toggle strong { flex: 1; }
+    @media (max-width: 720px) {
+      .breadcrumb { flex-wrap: wrap; }
+      .detail-header h1 { font-size: clamp(27px, 7vw, 33px); }
+    }
+  </style>
+</head>
+<body class="dataset-detail-page">
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Open Turbulence Database home">
+        <img src="assets/logo.svg" alt="" class="brand-logo" />
+        <span>Open Turbulence Database</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="datasets.html">Datasets</a>
+        <a href="about.html">About</a>
+        <a class="github-link" href="https://github.com/Openturbulence/Openturbulence.github.io" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 8.36 22.9c.58.11.79-.25.79-.56v-2.02c-3.22.7-3.9-1.39-3.9-1.39-.53-1.33-1.29-1.68-1.29-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.11-.75.41-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18A10.98 10.98 0 0 1 12 6.07c.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.45-2.71 5.42-5.29 5.71.42.36.79 1.07.79 2.16v3.03c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <section class="detail-header" aria-labelledby="detail-title">
+      <div class="detail-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="datasets.html">Datasets</a>
+          <span aria-hidden="true">›</span>
+          <span>Incompressible Open Channel Flow</span>
+        </nav>
+
+        <span class="flow-pill incompressible">Incompressible</span>
+        <h1 id="detail-title">Incompressible Open Channel Flow</h1>
+        <p>Direct numerical simulations of turbulent open channel flow (OCF) at four friction Reynolds numbers.</p>
+        <div class="detail-tags" aria-label="Dataset tags">
+          <span>Re<sub>b</sub> = 2,857 – 43,478</span>
+          <span>Re<sub>τ</sub> = 182 – 2006</span>
+          <span>3D</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-content" aria-label="Open channel flow details">
+      <div class="detail-container detail-layout incompressible-detail">
+        <div class="detail-primary">
+          <article class="detail-card flow-visual-card" id="flow-field">
+            <h2>Instantaneous Flow Field <span>(OCF2000, Re<sub>τ</sub>&nbsp;=&nbsp;2006)</span></h2>
+            <figure>
+              <a href="assets/ocf2000-velocity.png" target="_blank" rel="noreferrer" aria-label="Open the full-resolution OCF2000 figure in a new tab">
+                <img src="assets/ocf2000-velocity.png" width="1575" height="927" alt="Red and blue contours of streamwise velocity fluctuations in four horizontal planes from the near-wall region to the free surface." />
+              </a>
+              <figcaption>
+                Instantaneous streamwise velocity fluctuations (u′/u<sub>τ</sub>) in x–z planes at (a) y<sup>+</sup> = 15,
+                (b) y<sup>+</sup> = 384, (c) y/h = 0.5 and (d) y/h = 1.
+                <a href="https://doi.org/10.1017/jfm.2022.942" target="_blank" rel="noreferrer">Yao, Chen &amp; Hussain (2022), Fig. 12</a>
+                (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>).
+                The library thumbnail shows a detail of panel (b).
+              </figcaption>
+            </figure>
+          </article>
+
+          <article class="detail-card table-card">
+            <h2 id="setup-title">Case Setup / Grid Parameters</h2>
+            <p class="section-note">All cases use a no-slip bottom wall and a flat, impermeable free-slip surface. The flow is periodic in the streamwise (x) and spanwise (z) directions. The domain size is L<sub>x</sub> × L<sub>y</sub> × L<sub>z</sub> = 8πh × h × 4πh, where h is the channel height.</p>
+            <div class="table-wrap" role="region" aria-labelledby="setup-title" tabindex="0">
+              <table class="setup-table" aria-labelledby="setup-title" aria-describedby="field-access setup-notes">
+                <thead>
+                  <tr>
+                    <th scope="col">Case</th>
+                    <th scope="col">Re<sub>τ</sub></th>
+                    <th scope="col">Re<sub>b</sub></th>
+                    <th scope="col">N<sub>x</sub> × N<sub>y</sub> × N<sub>z</sub></th>
+                    <th scope="col">Δx<sup>+</sup></th>
+                    <th scope="col">Δy<sup>+</sup><sub>w</sub></th>
+                    <th scope="col">Δy<sup>+</sup><sub>max</sub></th>
+                    <th scope="col">Δz<sup>+</sup></th>
+                    <th scope="col">Tu<sub>τ</sub>/h</th>
+                    <th scope="col">Symbol</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="data-available">
+                    <th scope="row">OCF180</th><td>182</td><td>2857</td><td>512 × 192 × 512</td>
+                    <td>9.0</td><td>0.03</td><td>1.4</td><td>4.5</td><td>47</td>
+                    <td><span class="case-symbol" style="color: #ff0080" role="img" aria-label="Magenta line"></span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OCF550</th><td>547</td><td>10000</td><td>1536 × 384 × 1536</td>
+                    <td>9.0</td><td>0.05</td><td>2.0</td><td>4.5</td><td>10.4</td>
+                    <td><span class="case-symbol" style="color: blue" role="img" aria-label="Blue line"></span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OCF1000</th><td>1004</td><td>20000</td><td>2304 × 512 × 2304</td>
+                    <td>10.9</td><td>0.06</td><td>2.8</td><td>5.5</td><td>12.6</td>
+                    <td><span class="case-symbol" style="color: red" role="img" aria-label="Red line"></span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OCF2000</th><td>2006</td><td>43478</td><td>4096 × 768 × 4096</td>
+                    <td>12.3</td><td>0.09</td><td>3.8</td><td>6.2</td><td>10.1</td>
+                    <td><span class="case-symbol" style="color: black" role="img" aria-label="Black line"></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="data-availability-note" id="field-access">Instantaneous fields for the highlighted case (OCF180) are available on Kaggle.</p>
+            <p class="table-footnote" id="setup-notes">
+              Re<sub>τ</sub> and Re<sub>b</sub> are the friction and bulk Reynolds numbers.
+              N<sub>x</sub> × N<sub>y</sub> × N<sub>z</sub> gives the grid size in the streamwise, wall-normal and spanwise directions.
+              Grid spacings are in wall units. Δy<sup>+</sup><sub>w</sub> and Δy<sup>+</sup><sub>max</sub> denote the near-wall and maximum wall-normal spacings.
+              Tu<sub>τ</sub>/h is the simulation time excluding transition, scaled by the friction velocity u<sub>τ</sub> and channel height h.
+              Line colors follow Table 1 of Yao et al. (2022).
+            </p>
+          </article>
+        </div>
+
+        <aside class="detail-sidebar" aria-label="Dataset side information">
+          <article class="detail-card overview-card">
+            <h2>Dataset Overview</h2>
+            <dl class="overview-list">
+              <div><dt>Flow Type</dt><dd>Incompressible Turbulence</dd></div>
+              <div><dt>Geometry</dt><dd>Open Channel</dd></div>
+              <div><dt>Numerical Method</dt><dd>Direct Numerical Simulation (DNS)</dd></div>
+              <div><dt>Solver</dt><dd>Lee &amp; Moser pseudo-spectral code</dd></div>
+              <div><dt>Bulk Reynolds Number (Re<sub>b</sub>)</dt><dd>2,857 – 43,478</dd></div>
+              <div><dt>Friction Reynolds Number (Re<sub>τ</sub>)</dt><dd>182 – 2006</dd></div>
+              <div><dt>Data Types</dt><dd>Mean Statistics, Instantaneous Fields</dd></div>
+              <div><dt>Dimensions</dt><dd>3D</dd></div>
+              <div><dt>Format</dt><dd>Text (.dat) / HDF5 (.h5)</dd></div>
+            </dl>
+          </article>
+
+          <article class="detail-card access-card">
+            <h2>Data Access</h2>
+            <a href="https://zenodo.org/records/22760857" target="_blank" rel="noreferrer" class="access-link">
+              <span class="repo-logo zenodo-logo">Z</span>
+              <strong>Zenodo Statistical Data</strong>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <div class="kaggle-dropdown">
+              <button class="access-link kaggle-toggle" type="button" aria-expanded="false" aria-controls="ocf-kaggle">
+                <span class="repo-logo kaggle-logo">k</span>
+                <strong>Kaggle Instantaneous Data</strong>
+                <svg class="kaggle-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+              <div class="kaggle-case-list" id="ocf-kaggle">
+                <a class="kaggle-case-item" href="https://www.kaggle.com/datasets/datafluid/turbulent-open-channel-flow-re-tau180" target="_blank" rel="noreferrer">
+                  <span>OCF180</span><span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="detail-card citation-list-card">
+            <h2>References</h2>
+            <p class="citation-intro">The relevant publications about this database are listed below.</p>
+            <div class="citation-item">
+              <p><strong>Yao, J., Chen, X., &amp; Hussain, F. (2022).</strong> Direct numerical simulation of turbulent open channel flows at moderately high Reynolds numbers. <em>Journal of Fluid Mechanics, 953</em>, A19.</p>
+              <a href="https://doi.org/10.1017/jfm.2022.942" target="_blank" rel="noreferrer">https://doi.org/10.1017/jfm.2022.942</a>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="contribute">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" />
+        <div>
+          <strong>Open Turbulence Database</strong>
+          <span>Open data. Open science.</span>
+        </div>
+      </div>
+
+      <div class="footer-block" id="usage">
+        <h3>Quick Links</h3>
+        <div class="footer-links">
+          <a href="datasets.html">Datasets</a>
+          <a href="about.html">About</a>
+        </div>
+      </div>
+
+      <div class="footer-block resources">
+        <h3>Resources</h3>
+        <a href="https://github.com/Openturbulence/Openturbulence.github.io" target="_blank" rel="noreferrer">GitHub Repository
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="about.html#contributeBtn">Contact
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="copyright" id="citation">
+        <p>© 2024 Open Turbulence Database</p>
+        <p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=ocf1"></script>
+</body>
+</html>

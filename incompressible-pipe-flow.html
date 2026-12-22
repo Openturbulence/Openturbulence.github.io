@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=ocf1" />
   <style>
     /* Page-specific table alignment: center the Case column on this detail page. */
     .setup-table th:first-child,
@@ -39,23 +39,7 @@
       background: #dbeafe;
     }
 
-    .data-availability-note td {
-      background: #f8fbff;
-      border-top: 1px solid #dbeafe;
-      padding: 14px 16px;
-      color: #334155;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-    .data-availability-note .status-dot {
-      display:inline-block;
-      width:9px;
-      height:9px;
-      background:#3b82f6;
-      border-radius:50%;
-      margin-right:8px;
-    }
-</style>
+  </style>
 </head>
 <body class="dataset-detail-page">
   <header class="site-header" id="top">
@@ -99,7 +83,7 @@
     </section>
 
     <section class="detail-content" aria-label="Incompressible pipe flow details">
-      <div class="detail-container detail-layout">
+      <div class="detail-container detail-layout incompressible-detail">
         <div class="detail-primary">
           <article class="detail-card flow-visual-card">
             <h2>Instantaneous Flow Field <span>(Re<sub>τ</sub> = 5197)</span></h2>
@@ -110,10 +94,10 @@
           </article>
 
           <article class="detail-card table-card">
-            <h2>Case Setup / Grid Parameters</h2>
+            <h2 id="setup-title">Case Setup / Grid Parameters</h2>
             <p class="section-note">Multiple high-fidelity direct numerical simulation cases of incompressible turbulent pipe flow are provided. The table summarizes the Reynolds numbers, grid resolution, near-wall spacing, azimuthal spacing, sampling duration, and plotting symbols for the listed cases.</p>
-            <div class="table-wrap">
-              <table class="setup-table">
+            <div class="table-wrap" role="region" aria-labelledby="setup-title" tabindex="0">
+              <table class="setup-table" aria-labelledby="setup-title" aria-describedby="field-access">
                 <thead>
                   <tr>
                     <th>Re<sub>τ</sub></th>
@@ -131,12 +115,13 @@
                   <tr class="data-available"><td>998</td><td>37700</td><td>3072 × 384 × 1280</td><td>10.2</td><td>0.10</td><td>3.9</td><td>4.9</td></tr>
                   <tr><td>2001</td><td>83000</td><td>6144 × 768 × 2560</td><td>10.2</td><td>0.10</td><td>3.9</td><td>4.9</td></tr>
                   <tr><td>5197</td><td>240000</td><td>12288 × 1024 × 5120</td><td>12.8</td><td>0.20</td><td>8.6</td><td>6.3</td></tr>
-                  <tr class="data-availability-note">
-                    <td colspan="7"><span class="status-dot"></span>Highlighted cases provide public access to instantaneous-field datasets through Kaggle.</td>
-                  </tr>
                 </tbody>
               </table>
             </div>
+            <p class="data-availability-note" id="field-access">
+              Highlighted cases provide public access to instantaneous-field datasets through Kaggle.
+              Instantaneous-field datasets for the remaining cases are available from the authors upon reasonable request.
+            </p>
             <p class="table-footnote">Re<sub>τ</sub>: friction Reynolds number; Re<sub>b</sub>: bulk Reynolds number; N<sub>z</sub> × N<sub>r</sub> × N<sub>θ</sub>: grid size in the streamwise, radial, and azimuthal directions; Δr<sup>+</sup><sub>w</sub>: near-wall radial spacing; Δr<sup>+</sup><sub>max</sub>: maximum radial spacing; Δ(Rθ)<sup>+</sup>: azimuthal spacing in wall units; T u<sub>τ</sub>/R: nondimensional sampling duration.</p>
           </article>
         </div>
@@ -234,6 +219,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=ocf1"></script>
 </body>
 </html>

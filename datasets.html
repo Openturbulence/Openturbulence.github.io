@@ -11,6 +11,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <style>
+    /* Detail of panel (b) in Yao, Chen & Hussain (2022), figure 12. */
+    .ocf-preview {
+      position: relative;
+      display: block;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid #101928;
+      border-radius: 4px;
+    }
+    .ocf-preview img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 500%;
+      height: auto;
+      transform: translate(-72.5%, -24.5%);
+      border: 0;
+    }
+    @media (max-width: 560px) {
+      .ocf-preview { height: 190px; width: 100%; }
+    }
+
     /* Page-specific thumbnail tuning: make the compressible pipe-flow preview appear larger without changing other dataset cards. */
     .pipe-preview-thumb {
       width: 170px;
@@ -109,7 +131,7 @@
             <label class="filter-option">
               <input type="checkbox" name="flow" value="incompressible" />
               <span>Incompressible Flow</span>
-              <em>1</em>
+              <em>2</em>
             </label>
           </div>
 
@@ -121,7 +143,7 @@
             <label class="filter-option">
               <input type="checkbox" name="geometry" value="channel" />
               <span>Channel</span>
-              <em>1</em>
+              <em>2</em>
             </label>
             <label class="filter-option">
               <input type="checkbox" name="geometry" value="pipe" />
@@ -162,6 +184,11 @@
               <span>In-house Code</span>
               <em>2</em>
             </label>
+            <label class="filter-option">
+              <input type="checkbox" name="solver" value="lee-moser" />
+              <span>Lee &amp; Moser</span>
+              <em>1</em>
+            </label>
           </div>
 
           <button type="button" class="apply-filters">
@@ -174,7 +201,7 @@
           <div class="dataset-toolbar">
             <div>
               <h2>Dataset Library</h2>
-              <p><span id="dataset-count">4</span> datasets found</p>
+              <p><span id="dataset-count">5</span> datasets found</p>
             </div>
             <label class="sort-control">
               <span>Sort by:</span>
@@ -260,24 +287,24 @@
             </article>
             -->
 
-            <!-- Open channel Flow is temporarily hidden.
-            <article class="dataset-card" data-flow="incompressible" data-geometry="channel" data-solver="inhouse" data-name="Channel Flow">
-              <img src="assets/dataset-channel-incompressible.png" alt="Incompressible channel flow visualization" />
+            <article class="dataset-card" data-flow="incompressible" data-geometry="channel" data-solver="lee-moser" data-name="Open Channel Flow">
+              <a class="ocf-preview" href="incompressible-open-channel-flow.html#flow-field" aria-label="View the full OCF2000 figure by Yao, Chen and Hussain (2022), CC BY 4.0">
+                <img src="assets/ocf2000-velocity.png" alt="Detail of streamwise velocity fluctuations in open channel flow" loading="lazy" />
+              </a>
               <div class="dataset-card-body">
                 <span class="flow-pill incompressible">Incompressible</span>
-                <h3>Open channel Flow</h3>
-                <p>Incompressible turbulent open channel flow at multiple friction Reynolds numbers.</p>
+                <h3>Open Channel Flow</h3>
+                <p>Incompressible turbulent open channel flow with a free-slip surface.</p>
                 <div class="dataset-tags">
-                  <span>In-house Code</span>
-                  <span>Re<sub>τ</sub> 180 – 5200</span>
-                  <span>2D/3D</span>
+                  <span>Lee &amp; Moser</span>
+                  <span>Re<sub>b</sub>&nbsp;= 2,857 – 43,478</span>
+                  <span>Re<sub>τ</sub>&nbsp;= 182 – 2006</span>
                 </div>
-                <a href="#" class="view-dataset">View Dataset
+                <a href="incompressible-open-channel-flow.html" class="view-dataset">View Dataset
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
               </div>
             </article>
-            -->
 
             <article class="dataset-card" data-flow="incompressible" data-geometry="pipe" data-solver="streams" data-name="Pipe Flow">
               <img src="assets/RE5K_Incom_pipe_2D.png" alt="Incompressible pipe flow visualization" />
