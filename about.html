@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=contact-1" />
 </head>
 <body class="about-page">
   <header class="site-header" id="top">
@@ -173,7 +173,7 @@
             <h2>Collaboration &amp; Citation</h2>
             <p>We welcome collaborations, contributions, and feedback from the research community. If you use our data, please cite our database to support open science.</p>
             <div class="collab-actions">
-              <button type="button" class="btn btn-outline" id="contributeBtn">Contribute →</button>
+              <button type="button" class="btn btn-outline" id="contributeBtn" aria-haspopup="dialog" aria-controls="contactModal">Contact us <span aria-hidden="true">→</span></button>
             </div>
           </div>
         </section>
@@ -211,7 +211,7 @@
         <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub Repository
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="mailto:contact@example.com">Contact
+        <a href="about.html#contact" aria-haspopup="dialog" aria-controls="contactModal">Contact
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -270,20 +270,35 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
-  <div class="contact-modal" id="contactModal" aria-hidden="true">
+  <dialog class="contact-modal" id="contactModal" aria-labelledby="contactTitle">
     <div class="contact-modal-content">
-      <button type="button" class="contact-modal-close" id="closeContactModal" aria-label="Close">×</button>
-      <h3>Collaboration &amp; Data Sharing</h3>
-      <p>
-        If you are interested in collaborating with us, contributing research data,
-        or sharing high-quality turbulence datasets, please feel free to contact us.
-      </p>
-      <p>
-        Email: <a href="mailto:jieyaobit@outlook.com">jieyaobit@outlook.com</a>
-      </p>
+      <h2 id="contactTitle">Contact us</h2>
+      <button type="button" class="contact-modal-close" id="closeContactModal" aria-label="Close contact window" autofocus>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="contact-profile">
+        <img src="assets/team/Prof_Yao.jpg" alt="Prof. Jie Yao" width="64" height="64">
+        <div>
+          <h3>Prof. Jie Yao</h3>
+          <a href="https://sis.bit.edu.cn/szdw/jsml/jsmljxxb/1lx/63d307d4e6a245bf9f53ddc2401682a8.htm" target="_blank" rel="noopener noreferrer" aria-label="Prof. Jie Yao’s faculty profile at Beijing Institute of Technology">Beijing Institute of Technology&nbsp;<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <a class="contact-email" href="mailto:jieyaobit@outlook.com">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+          <path d="m3 7 9 6 9-6" stroke-linejoin="round"/>
+        </svg>
+        jieyaobit@outlook.com
+      </a>
+      <dl class="contact-details">
+        <dt>Research interests</dt>
+        <dd>Vortex dynamics, turbulence, flow control, and machine learning for flow data analysis.</dd>
+        <dt>Published in</dt>
+        <dd><em>Journal of Fluid Mechanics</em>, <em>Annual Review of Fluid Mechanics</em>, and <em>PNAS</em>.</dd>
+      </dl>
     </div>
-  </div>
+  </dialog>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=contact"></script>
 </body>
 </html>

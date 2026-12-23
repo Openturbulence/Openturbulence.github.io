@@ -3265,75 +3265,135 @@ body.about-page .collab-banner {
 }
 
 
-/* ===================== Collaboration contact modal ===================== */
-
-.contact-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(3, 9, 20, 0.55);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .25s ease, visibility .25s ease;
+/* About page contact dialog */
+html:has(.contact-modal[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background-color: #747882;
 }
 
-.contact-modal.show {
-  opacity: 1;
-  visibility: visible;
+.contact-modal {
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 18px 64px rgba(3, 9, 20, .24);
+}
+
+.contact-modal::backdrop {
+  background: rgba(3, 9, 20, .55);
 }
 
 .contact-modal-content {
   position: relative;
-  width: min(430px, calc(100% - 40px));
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 32px 34px;
-  box-shadow: 0 24px 60px rgba(15,23,42,.25);
-  transform: translateY(15px);
-  transition: transform .25s ease;
+  padding: clamp(18px, 5vw, 24px);
 }
 
-.contact-modal.show .contact-modal-content {
-  transform: translateY(0);
-}
-
-.contact-modal-content h3 {
-  margin: 0 0 16px;
-  color: #111827;
+.contact-modal h2 {
+  margin: 0 40px 18px 0;
   font-size: 21px;
-  font-weight: 800;
-}
-
-.contact-modal-content p {
-  margin: 0 0 14px;
-  color: #475569;
-  font-size: 14px;
-  line-height: 1.65;
-  font-weight: 600;
-}
-
-.contact-modal-content a {
-  color: #347ef8;
+  letter-spacing: -.035em;
   font-weight: 800;
 }
 
 .contact-modal-close {
   position: absolute;
-  right: 15px;
-  top: 12px;
-  width: 30px;
-  height: 30px;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: 0;
+  border-radius: 50%;
   background: transparent;
-  color: #64748b;
-  font-size: 26px;
-  line-height: 1;
+  color: #475569;
   cursor: pointer;
 }
 
 .contact-modal-close:hover {
-  color: #111827;
+  background: #f1f5f9;
+  color: var(--text);
+}
+
+.contact-modal :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.contact-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-profile img {
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 50%;
+  border: 2px solid #e3edfc;
+}
+
+.contact-profile h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  letter-spacing: -.025em;
+}
+
+.contact-profile a {
+  display: inline-block;
+  text-wrap: balance;
+  color: #475569;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.contact-profile a:hover {
+  color: #195bc2;
+  text-decoration: underline;
+}
+
+.contact-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 12px 8px;
+  border: 1px solid #cbdfff;
+  border-radius: 6px;
+  background: #f0f6ff;
+  color: #1556bd;
+  font-size: clamp(14px, 4vw, 16px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.contact-email:hover {
+  background: #e3efff;
+}
+
+.contact-details {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.contact-details dt {
+  margin: 12px 0 3px;
+  font-weight: 750;
+}
+
+.contact-details dd {
+  margin: 0;
+  color: #475569;
 }

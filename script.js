@@ -278,60 +278,42 @@ updateApplyButtonState();
 
 
 
-// ===================== Collaboration contact modal =====================
-// Contribute popup on About page
+// Contact links from other pages land on about.html#contact.
+(function () {
+  const dialog = document.getElementById("contactModal");
+  if (!dialog) return;
 
-document.addEventListener("DOMContentLoaded", function () {
-
-  const contributeBtn = document.getElementById("contributeBtn");
-  const contactModal = document.getElementById("contactModal");
-  const closeModal = document.getElementById("closeContactModal");
-
-
-  if (!contributeBtn || !contactModal || !closeModal) {
-    return;
+  function openContact() {
+    if (!dialog.open) dialog.showModal();
   }
 
+  function isContactLink() {
+    return location.hash === "#contact" || location.hash === "#contributeBtn";
+  }
 
-  // Open modal
-  contributeBtn.onclick = function () {
-    contactModal.classList.add("show");
-    contactModal.setAttribute("aria-hidden", "false");
-  };
-
-
-  // Close button
-  closeModal.onclick = function () {
-    contactModal.classList.remove("show");
-    contactModal.setAttribute("aria-hidden", "true");
-  };
-
-
-  // Click outside modal
-  contactModal.onclick = function (event) {
-
-    if (event.target === contactModal) {
-
-      contactModal.classList.remove("show");
-      contactModal.setAttribute("aria-hidden", "true");
-
-    }
-
-  };
-
-
-  // ESC close
-  document.addEventListener("keydown", function(event){
-
-    if(event.key === "Escape"){
-
-      contactModal.classList.remove("show");
-      contactModal.setAttribute("aria-hidden", "true");
-
-    }
-
+  // Open in place on About so closing restores the visitor's scroll position.
+  document.querySelectorAll('[aria-controls="contactModal"]').forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openContact();
+    });
   });
 
+  document.getElementById("closeContactModal").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    if (isContactLink()) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+  });
 
-});
+  window.addEventListener("hashchange", () => {
+    if (isContactLink()) openContact();
+    else if (dialog.open) dialog.close();
+  });
+  if (isContactLink()) openContact();
+})();
 
