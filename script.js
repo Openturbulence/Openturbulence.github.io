@@ -283,8 +283,19 @@ updateApplyButtonState();
   const dialog = document.getElementById("contactModal");
   if (!dialog) return;
 
-  function openContact() {
-    if (!dialog.open) dialog.showModal();
+  let openTimer;
+
+  function cancelPendingContact() {
+    clearTimeout(openTimer);
+    openTimer = undefined;
+  }
+
+  function openContact(delay) {
+    if (dialog.open || openTimer !== undefined) return;
+    openTimer = setTimeout(() => {
+      openTimer = undefined;
+      dialog.showModal();
+    }, delay);
   }
 
   function isContactLink() {
@@ -296,7 +307,7 @@ updateApplyButtonState();
     trigger.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      openContact();
+      openContact(100);
     });
   });
 
@@ -310,10 +321,21 @@ updateApplyButtonState();
     }
   });
 
-  window.addEventListener("hashchange", () => {
-    if (isContactLink()) openContact();
-    else if (dialog.open) dialog.close();
+  function syncContactLink() {
+    if (isContactLink()) {
+      openContact(280);
+    } else {
+      cancelPendingContact();
+      if (dialog.open) dialog.close();
+    }
+  }
+
+  window.addEventListener("hashchange", syncContactLink);
+  window.addEventListener("pagehide", cancelPendingContact);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && isContactLink()) syncContactLink();
   });
-  if (isContactLink()) openContact();
+  // Give the About page a chance to paint before starting the delay.
+  if (isContactLink()) requestAnimationFrame(syncContactLink);
 })();
 

@@ -3291,6 +3291,27 @@ html:has(.contact-modal[open]) {
   background: rgba(3, 9, 20, .55);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .contact-modal[open] {
+    animation: contact-enter 300ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .contact-modal[open]::backdrop {
+    animation: contact-dim 260ms ease-out;
+  }
+
+  @keyframes contact-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(.985);
+    }
+  }
+
+  @keyframes contact-dim {
+    from { background-color: transparent; }
+  }
+}
+
 .contact-modal-content {
   position: relative;
   padding: clamp(18px, 5vw, 24px);
