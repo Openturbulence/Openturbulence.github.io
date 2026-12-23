@@ -160,12 +160,17 @@ updateApplyButtonState();
 
     track.style.transform = `translateX(-${currentIndex * 100}%)`;
 
+    slides.forEach((slide, slideIndex) => {
+      slide.inert = slideIndex !== currentIndex;
+    });
+
     dots.forEach((dot, dotIndex) => {
       dot.classList.toggle("active", dotIndex === currentIndex);
     });
   }
 
   function nextSlide() {
+    if (track.contains(document.activeElement)) return;
     showSlide(currentIndex + 1);
   }
 
